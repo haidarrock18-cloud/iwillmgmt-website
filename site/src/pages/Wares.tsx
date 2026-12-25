@@ -110,7 +110,8 @@ export default function Wares() {
           {PRODUCTS.map((s, i) => (
             <article key={s.title} className="card p-7"
               style={{ animation: reduced ? 'none' : `fadeUp 600ms ${ease.out} ${i * 90}ms backwards` }}>
-              <p className="font-meta" style={{ color: 'var(--accent)' }}>{s.title}</h3>
+              <p className="font-meta" style={{ color: 'var(--accent)' }}>{s.title}</p>
+              <h3 className="font-display mt-3 text-2xl">{s.title}</h3>
               <div className="mt-5"><BulletList items={s.items} /></div>
             </article>
           ))}

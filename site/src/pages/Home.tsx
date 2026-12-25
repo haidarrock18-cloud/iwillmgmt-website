@@ -18,14 +18,9 @@ export default function Home() {
         >
           Beirut · Lebanon & Middle East
         </motion.p>
-        <motion.h1
-          initial={reduced ? false : { opacity: 0, y: 24, filter: 'blur(8px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 0.8, delay: 0.1, ease: ease.out }}
-          className="font-display mt-6 max-w-[14ch] text-[clamp(3rem,9vw,7.5rem)] leading-[0.92]"
-        >
+        <h1 className="font-display mt-6 max-w-[14ch] text-[clamp(3rem,9vw,7.5rem)] leading-[0.92]">
           I Will Management
-        </motion.h1>
+        </h1>
         <motion.p
           initial={reduced ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -120,7 +115,8 @@ export default function Home() {
 
       {/* About teaser */}
       <section className="mx-auto mt-28 max-w-6xl px-6">
-        <SectionHead label="About us" title="One team, many media" />
+        <div className="grid gap-10 md:grid-cols-[1fr_1.6fr]">
+          <SectionHead label="About us" title="One team, many media" />
           <div>
             <p className="text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
               I Will Management is a Beirut-based creative company. Under one roof we run a graffiti
