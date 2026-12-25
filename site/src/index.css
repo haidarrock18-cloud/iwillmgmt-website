@@ -130,6 +130,10 @@ body {
   border: var(--hair) solid var(--line);
 }
 
+.nav-surface {
+  background-color: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+
 .hairline { border-color: var(--line); }
 
 .card {

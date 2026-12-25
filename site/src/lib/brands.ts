@@ -3,7 +3,6 @@ export type BrandId = 'graffitiart' | 'gloweventslb' | 'iwillhandpan'
 export interface Brand {
   id: BrandId
   wordmark: string
-  index: string
   domain: string
   tag: string
   line: string
@@ -18,7 +17,6 @@ export const BRANDS: Brand[] = [
   {
     id: 'graffitiart',
     wordmark: 'graffitiart.lb',
-    index: '01',
     domain: 'graffitiart.lb',
     tag: 'Urban kinetic street art.',
     line: 'Murals and live installations, painted on site, in front of the city that gets to keep them.',
@@ -43,7 +41,6 @@ export const BRANDS: Brand[] = [
   {
     id: 'gloweventslb',
     wordmark: 'gloweventslb',
-    index: '02',
     domain: 'gloweventslb',
     tag: 'Atmospheric lighting.',
     line: 'Dark-mode luminescence and high-energy event production. Rooms tuned down to the light that matters.',
@@ -75,7 +72,6 @@ export const BRANDS: Brand[] = [
   {
     id: 'iwillhandpan',
     wordmark: 'iwillhandpan',
-    index: '03',
     domain: 'iwillhandpan',
     tag: 'Acoustic resonance.',
     line: 'Organic warmth and meditative handpan performance. Two steel shells, air moving between them, long decay.',
@@ -116,7 +112,6 @@ export interface SubBrand {
   id: 'wares'
   page: string
   wordmark: string
-  index: string
   tagline: string
   theme: BrandId // which ambient theme this page borrows
   logo: string
@@ -131,7 +126,6 @@ export const WARES: SubBrand = {
   id: 'wares',
   page: '#/wares',
   wordmark: 'Graffiti Wares',
-  index: '01·W',
   tagline: 'Wearable art & custom graffiti designs.',
   theme: 'graffitiart',
   logo: '/assets/logos/graffitiart-160.jpg',

@@ -122,7 +122,7 @@ export default function Wares() {
       <section className="mx-auto mt-28 max-w-6xl px-6">
         <SectionHead label="Goals" title="Where we are going" />
         <div className="mt-12 grid gap-x-10 gap-y-6 md:grid-cols-2">
-          {GOALS.map((g, i) => (
+          {GOALS.map((g) => (
             <div key={g} className="flex items-start gap-5 border-t hairline pt-6">
               <p className="text-[15px] leading-relaxed">{g}</p>
             </div>
@@ -134,7 +134,7 @@ export default function Wares() {
       <section className="mx-auto mt-28 max-w-6xl px-6">
         <div className="card p-10 md:p-14"
           style={{ background: 'radial-gradient(110% 150% at 85% 0%, rgba(255,79,163,0.12), transparent 55%), var(--surface)' }}>
-          <p className="font-meta" style={{ color: 'var(--accent)' }}>04 / Vision</p>
+          <p className="font-meta" style={{ color: 'var(--accent)' }}>Vision</p>
           <p className="font-display mt-5 max-w-[30ch] text-[clamp(1.5rem,3.5vw,2.4rem)] leading-tight">
             Make graffiti more than an art form on walls — part of everyday culture, fashion, and personal expression.
           </p>

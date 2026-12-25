@@ -168,7 +168,7 @@ export function CtaBand({
   )
 }
 
-/** Large goal item with a big index number. */
+/** Goal list item. */
 export function GoalItem({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-start gap-5 border-t hairline py-5 last:border-b">
