@@ -1,0 +1,147 @@
+import { motion, useReducedMotion } from 'motion/react'
+import { BRAND_CONTENT, brandById, type BrandId } from '../lib/brands'
+import { ease } from '../lib/motion'
+import { BulletList, CtaBand, SectionHead } from '../components/ui'
+import MediaReel from '../components/MediaReel'
+
+export default function BrandPage({ brandId }: { brandId: BrandId }) {
+  const b = brandById(brandId)
+  const c = BRAND_CONTENT[brandId]
+  const reduced = useReducedMotion()
+
+  return (
+    <div>
+      {/* Page header */}
+      <section className="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
+        <div className="flex items-center gap-4">
+          <span className="h-px w-10" style={{ background: 'var(--accent)' }} />
+          <p className="font-meta">
+            {b.domain}
+          </p>
+        </div>
+        <motion.h1
+          initial={reduced ? false : { opacity: 0, y: 20, filter: 'blur(6px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ duration: 0.7, ease: ease.out }}
+          className="font-display mt-8 text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.95]"
+        >
+          {b.wordmark}
+        </motion.h1>
+        <p
+          className="mt-5 max-w-[38ch] text-[clamp(1.05rem,2vw,1.35rem)] leading-snug"
+          style={{ color: 'var(--muted)' }}
+        >
+          {c.headline}
+        </p>
+      </section>
+
+      {/* Hero media */}
+      <section className="mx-auto mt-10 max-w-6xl px-6">
+        <div
+          className="relative overflow-hidden rounded-sm"
+          style={{ border: 'var(--hair) solid var(--line)' }}
+        >
+          <video
+            src={b.hero.video}
+            poster={b.hero.poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="block h-[46vh] w-full object-cover md:h-[60vh]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(to top, rgba(6,6,8,0.7) 0%, transparent 45%)',
+            }}
+          />
+          <a
+            href={`https://instagram.com/${b.id}`}
+            target="_blank"
+            rel="noreferrer"
+            className="font-meta absolute bottom-4 left-4 flex items-center gap-2 transition-colors duration-200 hover:text-[var(--text)] md:bottom-6 md:left-6"
+          >
+            <span aria-hidden style={{ color: 'var(--accent)' }}>◉</span> @{b.domain}
+          </a>
+          <img
+            src={b.logo}
+            alt={b.wordmark}
+            className="absolute right-4 bottom-4 h-14 w-14 rounded-full object-cover md:right-6 md:bottom-6 md:h-20 md:w-20"
+            style={{ border: '1px solid var(--line)' }}
+          />
+        </div>
+      </section>
+
+      {/* About */}
+      <section className="mx-auto mt-28 max-w-6xl px-6">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.6fr]">
+          <div>
+            <SectionHead label="About" title={c.aboutTitle} />
+          </div>
+          <div className="space-y-5 text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+            {c.about.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="mx-auto mt-28 max-w-6xl px-6">
+        <SectionHead label="Services" title={c.servicesTitle} />
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {c.services.map((s, i) => (
+            <article
+              key={s.title}
+              className="card p-7"
+              style={
+                {
+                  animation: reduced
+                    ? 'none'
+                    : `fadeUp 600ms ${ease.out} ${i * 90}ms backwards`,
+                  transition: `border-color 300ms ${ease.out}, transform 400ms ${ease.out}`,
+                } as React.CSSProperties
+              }
+            >
+              <h3 className="font-display mt-3 text-2xl">{s.title}</h3>
+              <div className="mt-5">
+                <BulletList items={s.items} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Goals */}
+      <section className="mx-auto mt-28 max-w-6xl px-6">
+        <SectionHead label="Goals" title={c.goalsTitle} />
+        <div className="mt-12 grid gap-x-10 gap-y-6 md:grid-cols-2">
+          {c.goals.map((g, i) => (
+            <div key={g} className="flex items-start gap-5 border-t pt-6" style={{ borderColor: 'var(--line)' }}>
+              <p className="text-[15px] leading-relaxed">{g}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Reel */}
+      <div className="mt-28">
+        <SectionHead label="Work" title="Selected frames" />
+        <div className="mt-10">
+          <MediaReel brand={brandId} />
+        </div>
+      </div>
+
+      <CtaBand
+        label={c.cta}
+        email={c.email}
+        instagram={`https://instagram.com/${b.id}`}
+        brand={c.ctaBrand ?? brandId}
+      />
+    </div>
+  )
+}

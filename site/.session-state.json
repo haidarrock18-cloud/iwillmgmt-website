@@ -1,0 +1,28 @@
+{
+  "project": "I Will Management website",
+  "location": "E:\\iwillmgmtwebsite\\site",
+  "stack": "Vite + React + TypeScript + Tailwind + motion + lucide-react",
+  "dev_server": "http://localhost:5173",
+  "media_status": {
+    "heroes": "3 hero videos (1080p, 23MB) + 3 poster JPGs created in public/assets/heroes/",
+    "logos": "3 brand logos (160x160 JPG) + iwillmgmt logo in public/assets/logos/",
+    "reels": "graffitiart: 5 clips + 5 imgs, gloweventslb: 4 clips + 7 imgs, iwillhandpan: 7 clips + 3 imgs \u2014 all resized to 720w/900w max",
+    "total_size": "~113MB in public/assets/"
+  },
+  "in_progress": [
+    "Rewriting App.tsx hero section to show real video with poster fallback",
+    "Fixing ambient glow background (was invisible due to missing --glow-a/--glow-b vars)",
+    "Adding brand logo rendering in header and brand switcher",
+    "Ensuring flashcards show actual media, not placeholders"
+  ],
+  "brands_ts_updated": "src/lib/brands.ts now has hero, logo, and poster fields for each brand",
+  "next_steps": [
+    "1. Update App.tsx hero to render <video> with poster + autoplay loop",
+    "2. Fix CSS variables for ambient glow (--glow-a, --glow-b based on brand palette)",
+    "3. Add <img> tags for logos in header and brand switcher",
+    "4. Replace placeholder divs in flashcards with actual <video>/<img> elements",
+    "5. Run dev server and verify media loads"
+  ],
+  "ffmpeg_path": "C:\\Users\\haida\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.exe",
+  "last_command": "Processed all brand media files, created hero videos and logo thumbnails"
+}

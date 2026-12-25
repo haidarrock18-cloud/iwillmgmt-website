@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/apps/v1/wrangler.jsonc",
+  "name": "iwillmgmtwebsite",
+  "main": "site/src/main.tsx",
+  "assets": {
+    "directory": "site/public",
+    "binding": "ASSETS"
+  },
+  "compatibility_date": "2024-09-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": ["*"],
+  "vars": {
+    "NODE_ENV": "production"
+  }
+}

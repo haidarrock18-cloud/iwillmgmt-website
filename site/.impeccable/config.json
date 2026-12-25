@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-25T15:32:59.857Z",
+        "reason": "Space Grotesk is intentionally used as the primary body typeface in the design system per MASTER.md specifications; Archivo is used for headings. Both are self-hosted and part of the established visual identity."
+      }
+    ]
+  }
+}
