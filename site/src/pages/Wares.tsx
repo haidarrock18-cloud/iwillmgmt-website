@@ -94,7 +94,7 @@ export default function Wares() {
       {/* About */}
       <section className="mx-auto mt-28 max-w-6xl px-6">
         <div className="grid gap-10 md:grid-cols-[1fr_1.6fr]">
-          <SectionHead index="01" label="About" title="About the label" />
+          <SectionHead label="About" title="About the label" />
           <div className="space-y-5 text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
             {ABOUT.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
@@ -105,13 +105,12 @@ export default function Wares() {
 
       {/* Products */}
       <section className="mx-auto mt-28 max-w-6xl px-6">
-        <SectionHead index="02" label="Products & services" title="What we make" />
+        <SectionHead label="Products & services" title="What we make" />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {PRODUCTS.map((s, i) => (
             <article key={s.title} className="card p-7"
               style={{ animation: reduced ? 'none' : `fadeUp 600ms ${ease.out} ${i * 90}ms backwards` }}>
-              <p className="font-meta" style={{ color: 'var(--accent)' }}>{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="font-display mt-3 text-2xl">{s.title}</h3>
+              <p className="font-meta" style={{ color: 'var(--accent)' }}>{s.title}</h3>
               <div className="mt-5"><BulletList items={s.items} /></div>
             </article>
           ))}
@@ -120,11 +119,10 @@ export default function Wares() {
 
       {/* Goals */}
       <section className="mx-auto mt-28 max-w-6xl px-6">
-        <SectionHead index="03" label="Goals" title="Where we are going" />
+        <SectionHead label="Goals" title="Where we are going" />
         <div className="mt-12 grid gap-x-10 gap-y-6 md:grid-cols-2">
           {GOALS.map((g, i) => (
             <div key={g} className="flex items-start gap-5 border-t hairline pt-6">
-              <span className="font-meta" style={{ color: 'var(--accent)' }}>{String(i + 1).padStart(2, '0')}</span>
               <p className="text-[15px] leading-relaxed">{g}</p>
             </div>
           ))}

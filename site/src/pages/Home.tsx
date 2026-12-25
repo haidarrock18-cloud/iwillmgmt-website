@@ -108,7 +108,7 @@ export default function Home() {
           style={{ background: 'radial-gradient(120% 140% at 10% 0%, rgba(255,79,163,0.12), transparent 55%), var(--surface)' }}
         >
           <div>
-            <p className="font-meta" style={{ color: 'var(--accent)' }}>04 / graffiti wares</p>
+            <p className="font-meta" style={{ color: 'var(--accent)' }}>graffiti wares</p>
             <h3 className="font-display mt-2 text-2xl">Wearable art & custom graffiti designs</h3>
             <p className="mt-2 max-w-[52ch] text-[14px] leading-relaxed" style={{ color: 'var(--muted)' }}>
               Clothing, accessories, and brand collaborations — graffiti culture you can wear.
