@@ -120,7 +120,7 @@ export default function BrandPage({ brandId }: { brandId: BrandId }) {
       <section className="mx-auto mt-28 max-w-6xl px-6">
         <SectionHead label="Goals" title={c.goalsTitle} />
         <div className="mt-12 grid gap-x-10 gap-y-6 md:grid-cols-2">
-          {c.goals.map((g, i) => (
+          {c.goals.map((g) => (
             <div key={g} className="flex items-start gap-5 border-t pt-6" style={{ borderColor: 'var(--line)' }}>
               <p className="text-[15px] leading-relaxed">{g}</p>
             </div>

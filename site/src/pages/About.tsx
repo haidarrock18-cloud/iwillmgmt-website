@@ -46,7 +46,7 @@ export default function About() {
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl px-6">
-        <SectionHead index="01" label="What we do" title="Four studios, one standard" />
+        <SectionHead label="What we do" title="Four studios, one standard" />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {BRANDS.map((b) => (
             <a key={b.id} href={`#/${b.id}`} className="card group block overflow-hidden transition-transform duration-300 hover:-translate-y-1">
@@ -72,7 +72,7 @@ export default function About() {
       <section className="mx-auto mt-28 max-w-6xl px-6">
         <SectionHead label="How we work" title="Our values" />
         <div className="mt-10 grid gap-x-12 md:grid-cols-2">
-          {VALUES.map((v, i) => (
+          {VALUES.map((v) => (
             <div key={v.title} className="border-t hairline py-7">
               <h3 className="font-display text-xl">{v.title}</h3>
               <p className="mt-2 text-[14px] leading-relaxed" style={{ color: 'var(--muted)' }}>{v.body}</p>

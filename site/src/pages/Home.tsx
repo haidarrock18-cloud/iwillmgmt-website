@@ -49,7 +49,7 @@ export default function Home() {
 
       {/* Brand strip */}
       <section className="mx-auto mt-14 max-w-6xl px-6">
-        <SectionHead index="01" label="Studios" title="What we do" />
+        <SectionHead label="Studios" title="What we do" />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {BRANDS.map((b, i) => (
             <motion.a
@@ -86,7 +86,7 @@ export default function Home() {
               </div>
               <div className="p-6">
                 <p className="font-meta" style={{ color: 'var(--accent)' }}>
-                  {b.index} / {b.domain}
+                  {b.domain}
                 </p>
                 <h3 className="font-display mt-2 text-xl">{b.tag}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed" style={{ color: 'var(--muted)' }}>
@@ -120,8 +120,7 @@ export default function Home() {
 
       {/* About teaser */}
       <section className="mx-auto mt-28 max-w-6xl px-6">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.6fr]">
-          <SectionHead index="02" label="About us" title="One team, many media" />
+        <SectionHead label="About us" title="One team, many media" />
           <div>
             <p className="text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
               I Will Management is a Beirut-based creative company. Under one roof we run a graffiti
