@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { Music2, Paintbrush, Sparkles, type LucideIcon } from 'lucide-react'
-import { BRAND_CONTENT, brandById, type BrandId } from '../lib/brands'
+import { BRAND_CONTENT, brandById, WARES, type BrandId } from '../lib/brands'
 import { ease } from '../lib/motion'
 import { unlockHandpanAudio } from '../lib/handpan'
-import { BulletList, CtaBand, SectionHead } from '../components/ui'
+import { BulletList, CtaBand, PillLink, SectionHead } from '../components/ui'
 import MediaReel from '../components/MediaReel'
 import AutoVideo from '../components/AutoVideo'
 import Handpan from '../components/Handpan'
@@ -151,6 +151,46 @@ export default function BrandPage({
           ))}
         </div>
       </section>
+
+      {/* Wares subsection (graffitiart only) */}
+      {brandId === 'graffitiart' && (
+        <section className="mx-auto mt-28 max-w-6xl px-6">
+          <SectionHead label="Wares" title={WARES.wordmark} />
+          <div className="card mt-10 p-7 md:p-10">
+            <div className="grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-center">
+              <div>
+                <p className="font-meta" style={{ color: 'var(--accent)' }}>{WARES.tagline}</p>
+                <p className="mt-4 text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+                  {WARES.about[1]}
+                </p>
+                <ul className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                  {WARES.products.map((p) => (
+                    <li key={p.title} className="flex gap-3 text-[14px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+                      <span aria-hidden style={{ color: 'var(--accent)' }}>—</span>
+                      <span>{p.title}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8">
+                  <PillLink href="#/wares">Explore Graffiti Wares</PillLink>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {WARES.media.map((m, i) => (
+                  <img
+                    key={m.image}
+                    src={m.image}
+                    alt={i === 0 ? 'Graffiti Wares custom artwork' : ''}
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full rounded-sm object-cover ${i === 0 ? 'col-span-2 aspect-[4/3]' : 'aspect-[4/5]'}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Goals */}
       <section className="mx-auto mt-28 max-w-6xl px-6">

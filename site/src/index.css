@@ -284,34 +284,67 @@ body[data-theme="gloweventslb"] .glass {
   box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
-/* Interactive handpan */
+/* Interactive handpan (photographic stage + note hotspots) */
 .handpan-panel { animation: fadeUp 500ms var(--ease-out) both; }
-.handpan-wrap { touch-action: manipulation; }
-.handpan-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
-.hp-field { cursor: pointer; outline: none; }
-.hp-dimple { stroke: rgba(232, 230, 225, 0.26); stroke-width: 1.2; transition: stroke 200ms var(--ease-out); }
-.hp-field:hover .hp-dimple,
-.hp-field:focus-visible .hp-dimple { stroke: var(--accent-2); stroke-width: 2; }
-.hp-ring { fill: none; stroke: var(--handpan-2); stroke-width: 0; opacity: 0; }
-.hp-field.is-active .hp-ring { stroke-width: 2; animation: hp-ring 500ms var(--ease-out); }
-.hp-label {
-  fill: var(--bone-dim);
-  font-family: "Space Grotesk", monospace;
-  font-size: 11px;
-  letter-spacing: 0.06em;
+.handpan-stage {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  touch-action: manipulation;
+}
+.handpan-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
   pointer-events: none;
 }
-.hp-field:hover .hp-label,
-.hp-field:focus-visible .hp-label { fill: var(--bone); }
-.hp-field.is-active .hp-dimple { fill: #E8C458; stroke: #F6DC8C; }
-.hp-field.is-active .hp-label { fill: #1a1408; }
-@keyframes hp-ring {
-  0% { opacity: 0.85; stroke-width: 3; }
-  100% { opacity: 0; stroke-width: 1; }
+.hp-field {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), background-color 180ms var(--ease-out);
 }
+.hp-field:hover,
+.hp-field:focus-visible {
+  border-color: rgba(246, 220, 140, 0.9);
+  box-shadow: 0 0 18px rgba(246, 220, 140, 0.35), inset 0 0 16px rgba(246, 220, 140, 0.16);
+  outline: none;
+}
+.hp-field.is-active {
+  border-color: #F6DC8C;
+  box-shadow: 0 0 28px rgba(246, 220, 140, 0.65), inset 0 0 22px rgba(246, 220, 140, 0.32);
+  background-color: rgba(246, 220, 140, 0.12);
+}
+.hp-label {
+  font-family: "Space Grotesk", monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--bone);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(10, 10, 11, 0.55);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.hp-field:hover .hp-label,
+.hp-field:focus-visible .hp-label,
+.hp-field.is-active .hp-label { opacity: 1; transform: scale(1); }
 
 @media (prefers-reduced-motion: reduce) {
   .theme-scene { transition-duration: 1ms; }
   .neon-rings, .res-rings, .handpan-panel { animation: none; }
-  .hp-field.is-active .hp-ring { animation: none; opacity: 0; }
 }

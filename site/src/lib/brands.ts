@@ -141,9 +141,9 @@ export const WARES: SubBrand = {
   theme: 'graffitiart',
   logo: '/assets/logos/graffitiart-160.jpg',
   media: [
-    { image: '/assets/graffitiart/img01.jpg' },
-    { image: '/assets/graffitiart/img02.jpg' },
-    { image: '/assets/graffitiart/img03.jpg' },
+    { image: v('graffitiart', 'img01.jpg') },
+    { image: v('graffitiart', 'img02.jpg') },
+    { image: v('graffitiart', 'img03.jpg') },
   ],
   about: [
     'Graffiti Wares is a creative fashion and merchandise concept that brings graffiti culture into everyday wear.',

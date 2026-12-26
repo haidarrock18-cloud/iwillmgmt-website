@@ -1,5 +1,6 @@
 // Lightweight handpan emulation: notes are synthesised with the Web Audio API
-// (no audio files) and laid out like a 9-note D minor handpan (D3 ding + 8 fields).
+// (no audio files). Positions are percentages of the square handpan photo.
+// Layout: 9-note D minor handpan (D3 ding + 8 fields around it).
 
 export interface HandpanNote {
   id: string
@@ -10,33 +11,20 @@ export interface HandpanNote {
   r: number
 }
 
-const RING: { id: string; label: string; freq: number }[] = [
-  { id: 'a3', label: 'A3', freq: 220.0 },
-  { id: 'bb3', label: 'Bb3', freq: 233.08 },
-  { id: 'c4', label: 'C4', freq: 261.63 },
-  { id: 'd4', label: 'D4', freq: 293.66 },
-  { id: 'e4', label: 'E4', freq: 329.63 },
-  { id: 'f4', label: 'F4', freq: 349.23 },
-  { id: 'g4', label: 'G4', freq: 392.0 },
-  { id: 'a4', label: 'A4', freq: 440.0 },
+const RING: HandpanNote[] = [
+  { id: 'a3', label: 'A3', freq: 220.0, x: 49.6, y: 18.6, r: 7.4 },
+  { id: 'bb3', label: 'Bb3', freq: 233.08, x: 70.6, y: 25.7, r: 7.6 },
+  { id: 'c4', label: 'C4', freq: 261.63, x: 79.0, y: 49.0, r: 7.8 },
+  { id: 'd4', label: 'D4', freq: 293.66, x: 70.4, y: 72.0, r: 7.5 },
+  { id: 'e4', label: 'E4', freq: 329.63, x: 49.0, y: 78.2, r: 7.2 },
+  { id: 'f4', label: 'F4', freq: 349.23, x: 28.6, y: 72.0, r: 7.4 },
+  { id: 'g4', label: 'G4', freq: 392.0, x: 21.0, y: 49.0, r: 7.8 },
+  { id: 'a4', label: 'A4', freq: 440.0, x: 28.6, y: 25.8, r: 7.4 },
 ]
 
-const CX = 180
-const CY = 130
-const RX = 92
-const RY = 60
-
 export const HANDPAN_NOTES: HandpanNote[] = [
-  { id: 'ding', label: 'D3', freq: 146.83, x: CX, y: CY + 3, r: 31 },
-  ...RING.map((n, i) => {
-    const a = (-90 + i * 45) * (Math.PI / 180)
-    return {
-      ...n,
-      x: Number((CX + RX * Math.cos(a)).toFixed(1)),
-      y: Number((CY + RY * Math.sin(a)).toFixed(1)),
-      r: 23,
-    }
-  }),
+  { id: 'ding', label: 'D3', freq: 146.83, x: 49.0, y: 49.5, r: 12.5 },
+  ...RING,
 ]
 
 /** Short phrase played when the button switches the theme on. */

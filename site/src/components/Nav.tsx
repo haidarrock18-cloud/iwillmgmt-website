@@ -3,7 +3,6 @@ import { useRoute } from '../lib/router'
 const LINKS = [
   { href: '#/', path: '', label: 'Home' },
   { href: '#/graffitiart', path: 'graffitiart', label: 'Graffiti Art' },
-  { href: '#/wares', path: 'wares', label: 'Wares' },
   { href: '#/gloweventslb', path: 'gloweventslb', label: 'Glow Events' },
   { href: '#/iwillhandpan', path: 'iwillhandpan', label: 'Handpan' },
   { href: '#/about', path: 'about', label: 'About' },
