@@ -2,12 +2,13 @@ import { useState, type FormEvent } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Check, Mail } from 'lucide-react'
 import { ease } from '../lib/motion'
+import { CONTACTS } from '../lib/brands'
 
 const DESTINATIONS: Record<string, string> = {
-  'graffitiart': 'Graffitiart.lb@gmail.com',
-  'gloweventslb': 'Glowevents.lb@gmail.com',
-  'iwillhandpan': 'Iwillhandpan@gmail.com',
-  'general': 'Iwillmanagement@gmail.com',
+  'graffitiart': CONTACTS.graffitiart,
+  'gloweventslb': CONTACTS.gloweventslb,
+  'iwillhandpan': CONTACTS.iwillhandpan,
+  'general': CONTACTS.management,
 }
 
 export default function Inquire() {

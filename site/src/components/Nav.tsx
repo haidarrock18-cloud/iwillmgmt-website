@@ -13,7 +13,7 @@ export default function Nav() {
   const route = useRoute()
 
   return (
-    <header className="nav-surface sticky top-0 z-50 w-full border-b hairline backdrop-blur-md">
+    <header className="nav-surface sticky top-0 z-50 w-full border-b hairline">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
         <a href="#/" className="flex shrink-0 items-center gap-3">
           <img

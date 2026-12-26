@@ -140,8 +140,6 @@ body {
   background: var(--surface);
   border: var(--hair) solid var(--line);
   border-radius: 4px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }

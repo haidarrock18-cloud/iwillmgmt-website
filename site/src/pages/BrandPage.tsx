@@ -3,6 +3,7 @@ import { BRAND_CONTENT, brandById, type BrandId } from '../lib/brands'
 import { ease } from '../lib/motion'
 import { BulletList, CtaBand, SectionHead } from '../components/ui'
 import MediaReel from '../components/MediaReel'
+import AutoVideo from '../components/AutoVideo'
 
 export default function BrandPage({ brandId }: { brandId: BrandId }) {
   const b = brandById(brandId)
@@ -41,14 +42,8 @@ export default function BrandPage({ brandId }: { brandId: BrandId }) {
           className="relative overflow-hidden rounded-sm"
           style={{ border: 'var(--hair) solid var(--line)' }}
         >
-          <video
-            src={b.hero.video}
-            poster={b.hero.poster}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
+          <AutoVideo
+            brand={brandId}
             className="block h-[46vh] w-full object-cover md:h-[60vh]"
           />
           <div

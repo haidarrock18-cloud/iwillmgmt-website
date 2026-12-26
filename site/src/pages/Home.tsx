@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { BRANDS } from '../lib/brands'
 import { ease } from '../lib/motion'
 import { PillLink, SectionHead } from '../components/ui'
+import AutoVideo from '../components/AutoVideo'
 
 export default function Home() {
   const reduced = useReducedMotion()
@@ -57,14 +58,9 @@ export default function Home() {
               className="card group block overflow-hidden"
             >
               <div className="relative h-52 overflow-hidden">
-                <video
-                  src={b.hero.video}
-                  poster={b.hero.poster}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
+                <AutoVideo
+                  brand={b.id}
+                  variant="preview"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
                 <div
@@ -109,7 +105,12 @@ export default function Home() {
               Clothing, accessories, and brand collaborations — graffiti culture you can wear.
             </p>
           </div>
-          <PillLink href="#/wares" ghost>Explore wares</PillLink>
+          <span
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border hairline px-6 py-3 text-[12px] font-medium uppercase tracking-[0.14em] transition-transform duration-200 group-hover:-translate-y-0.5 md:self-auto"
+            style={{ color: 'var(--text)' }}
+          >
+            Explore wares <span aria-hidden>→</span>
+          </span>
         </motion.a>
       </section>
 

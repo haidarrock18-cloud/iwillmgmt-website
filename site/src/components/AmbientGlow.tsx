@@ -41,7 +41,7 @@ export default function AmbientGlow({ brand }: { brand: BrandId }) {
         />
       )}
       {/* Film grain */}
-      <div className="grain absolute inset-[-100%]" />
+      <div className="grain absolute inset-[-25%]" />
     </div>
   )
 }

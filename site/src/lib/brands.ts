@@ -6,12 +6,14 @@ export interface Brand {
   domain: string
   tag: string
   line: string
-  hero: { video: string; poster: string }
+  hero: { video: string; videoMobile: string; preview: string; poster: string; posterMobile: string }
   logo: string
   reel: { kind: 'video' | 'image'; src: string; poster?: string }[]
 }
 
-const v = (brand: string, n: string) => `/assets/${brand}/${n}`
+// Bump ?v= when a media file under public/assets changes (files are cached for 7 days).
+const v = (brand: string, n: string) => `/assets/${brand}/${n}?v=2`
+const ver = (name: string) => `/assets/heroes/${name}?v=2`
 
 export const BRANDS: Brand[] = [
   {
@@ -21,8 +23,11 @@ export const BRANDS: Brand[] = [
     tag: 'Urban kinetic street art.',
     line: 'Murals and live installations, painted on site, in front of the city that gets to keep them.',
     hero: {
-      video: '/assets/heroes/graffitiart-hero.mp4',
-      poster: '/assets/heroes/graffitiart-poster.jpg',
+      video: ver('graffitiart-hero.mp4'),
+      videoMobile: ver('graffitiart-hero-mobile.mp4'),
+      preview: ver('graffitiart-preview.mp4'),
+      poster: ver('graffitiart-poster.jpg'),
+      posterMobile: ver('graffitiart-poster-mobile.jpg'),
     },
     logo: '/assets/logos/graffitiart-160.jpg',
     reel: [
@@ -45,8 +50,11 @@ export const BRANDS: Brand[] = [
     tag: 'Atmospheric lighting.',
     line: 'Dark-mode luminescence and high-energy event production. Rooms tuned down to the light that matters.',
     hero: {
-      video: '/assets/heroes/gloweventslb-hero.mp4',
-      poster: '/assets/heroes/gloweventslb-poster.jpg',
+      video: ver('gloweventslb-hero.mp4'),
+      videoMobile: ver('gloweventslb-hero-mobile.mp4'),
+      preview: ver('gloweventslb-preview.mp4'),
+      poster: ver('gloweventslb-poster.jpg'),
+      posterMobile: ver('gloweventslb-poster-mobile.jpg'),
     },
     logo: '/assets/logos/gloweventslb-160.jpg',
     reel: [
@@ -76,8 +84,11 @@ export const BRANDS: Brand[] = [
     tag: 'Acoustic resonance.',
     line: 'Organic warmth and meditative handpan performance. Two steel shells, air moving between them, long decay.',
     hero: {
-      video: '/assets/heroes/iwillhandpan-hero.mp4',
-      poster: '/assets/heroes/iwillhandpan-poster.jpg',
+      video: ver('iwillhandpan-hero.mp4'),
+      videoMobile: ver('iwillhandpan-hero-mobile.mp4'),
+      preview: ver('iwillhandpan-preview.mp4'),
+      poster: ver('iwillhandpan-poster.jpg'),
+      posterMobile: ver('iwillhandpan-poster-mobile.jpg'),
     },
     logo: '/assets/logos/iwillhandpan-160.jpg',
     reel: [
@@ -137,7 +148,7 @@ export const WARES: SubBrand = {
   about: [
     'Graffiti Wares is a creative fashion and merchandise concept that brings graffiti culture into everyday wear.',
     'We turn clothing and accessories into artistic pieces through original graffiti designs, custom lettering, illustrations, and street-art-inspired artwork.',
-    'Each design reflects creativity, individuality, and urban culture, offering a different way to express yourself through wearable art.',
+    'Each design reflects creativity, individuality, and urban culture — a different way to express yourself through wearable art.',
     'Our concept combines fashion and graffiti, creating unique pieces for people who appreciate artistic expression and original designs.',
   ],
   products: [
@@ -181,12 +192,12 @@ export const WARES: SubBrand = {
     'Bring graffiti art beyond walls and into fashion',
     'Create a recognizable wearable-art identity',
     'Offer unique alternatives to mass-produced designs',
-    'Let customers express their personality through art',
+    'Give customers the opportunity to express their personality through art',
     'Collaborate with fashion brands, artists, and businesses',
     'Develop original collections and expand into international markets',
   ],
   vision:
-    'To make graffiti more than an art form on walls. To make it part of everyday culture, fashion, and personal expression.',
+    'Make graffiti more than an art form on walls — part of everyday culture, fashion, and personal expression.',
 }
 
 export interface BrandContent {

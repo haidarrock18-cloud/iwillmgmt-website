@@ -10,13 +10,14 @@ import Wares from './pages/Wares'
 import About from './pages/About'
 import Inquire from './pages/Inquire'
 import BrandSwitcher from './components/BrandSwitcher'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { ease } from './lib/motion'
 
 const BRAND_IDS = ['graffitiart', 'gloweventslb', 'iwillhandpan'] as const
 
 export default function App() {
   const route = useRoute()
+  const reduced = useReducedMotion()
   const isBrand = (BRAND_IDS as readonly string[]).includes(route.path)
 
   // Track active brand independently of path for switching/glow
@@ -53,24 +54,21 @@ export default function App() {
       <BrandSwitcher active={activeBrand} onSelect={handleBrandSwitch} />
 
       <main className="flex-1 relative z-10">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={pageKey === 'graffitiart' || pageKey === 'gloweventslb' || pageKey === 'iwillhandpan' ? `brand-${route.path}` : pageKey}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.5, ease: ease.out }}
-            className="w-full min-h-full"
-          >
-            {route.path === '' && <Home />}
-            {route.path === 'graffitiart' && <BrandPage brandId="graffitiart" />}
-            {route.path === 'gloweventslb' && <BrandPage brandId="gloweventslb" />}
-            {route.path === 'iwillhandpan' && <BrandPage brandId="iwillhandpan" />}
-            {route.path === 'wares' && <Wares />}
-            {route.path === 'about' && <About />}
-            {route.path === 'inquire' && <Inquire />}
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={pageKey}
+          initial={reduced ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: ease.out }}
+          className="w-full min-h-full"
+        >
+          {route.path === '' && <Home />}
+          {route.path === 'graffitiart' && <BrandPage brandId="graffitiart" />}
+          {route.path === 'gloweventslb' && <BrandPage brandId="gloweventslb" />}
+          {route.path === 'iwillhandpan' && <BrandPage brandId="iwillhandpan" />}
+          {route.path === 'wares' && <Wares />}
+          {route.path === 'about' && <About />}
+          {route.path === 'inquire' && <Inquire />}
+        </motion.div>
       </main>
 
       <Footer />

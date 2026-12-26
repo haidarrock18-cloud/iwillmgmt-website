@@ -40,7 +40,7 @@ function ReelItem({
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
         />
       ) : (
@@ -48,6 +48,7 @@ function ReelItem({
           src={item.src}
           alt=""
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
         />
       )}
