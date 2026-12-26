@@ -7,7 +7,7 @@ export default function AmbientGlow({ brand }: { brand: BrandId }) {
   const breath = reduced ? 0 : brandPhysics[brand].glowBreath
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
       <motion.div
         key={brand}
         initial={{ opacity: 0 }}

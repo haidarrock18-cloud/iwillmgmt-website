@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useRoute } from './lib/router'
 import { type BrandId } from './lib/brands'
 import AmbientGlow from './components/AmbientGlow'
+import ThemeLayer from './components/ThemeLayer'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -25,11 +26,20 @@ export default function App() {
     isBrand ? (route.path as BrandId) : 'graffitiart'
   )
 
+  // Brand theme toggled from the brand page button; tied to the page it was opened on.
+  const [theme, setTheme] = useState<{ brand: BrandId; path: string } | null>(null)
+  const [playSignal, setPlaySignal] = useState(0)
+  const activeTheme = theme && theme.path === route.path ? theme.brand : null
+
   useEffect(() => {
     if (isBrand) {
       setActiveBrand(route.path as BrandId)
     }
   }, [route.path, isBrand])
+
+  useEffect(() => {
+    setTheme(null)
+  }, [route.path])
 
   useEffect(() => {
     let brand: string = activeBrand
@@ -40,9 +50,26 @@ export default function App() {
     document.body.dataset.brand = brand
   }, [activeBrand, route.path, isBrand])
 
+  useEffect(() => {
+    if (activeTheme) document.body.dataset.theme = activeTheme
+    else delete document.body.dataset.theme
+    return () => {
+      delete document.body.dataset.theme
+    }
+  }, [activeTheme])
+
   const handleBrandSwitch = (id: BrandId) => {
     setActiveBrand(id)
     window.location.hash = `#/${id}`
+  }
+
+  const toggleTheme = (id: BrandId) => {
+    if (activeTheme === id) {
+      setTheme(null)
+      return
+    }
+    setTheme({ brand: id, path: route.path })
+    if (id === 'iwillhandpan') setPlaySignal((n) => n + 1)
   }
 
   const pageKey = route.path || 'home'
@@ -50,6 +77,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-hidden">
       <AmbientGlow brand={activeBrand} />
+      <ThemeLayer theme={activeTheme} />
       <Nav />
       <BrandSwitcher active={activeBrand} onSelect={handleBrandSwitch} />
 
@@ -62,9 +90,30 @@ export default function App() {
           className="w-full min-h-full"
         >
           {route.path === '' && <Home />}
-          {route.path === 'graffitiart' && <BrandPage brandId="graffitiart" />}
-          {route.path === 'gloweventslb' && <BrandPage brandId="gloweventslb" />}
-          {route.path === 'iwillhandpan' && <BrandPage brandId="iwillhandpan" />}
+          {route.path === 'graffitiart' && (
+            <BrandPage
+              brandId="graffitiart"
+              themeActive={activeTheme === 'graffitiart'}
+              playSignal={playSignal}
+              onToggleTheme={toggleTheme}
+            />
+          )}
+          {route.path === 'gloweventslb' && (
+            <BrandPage
+              brandId="gloweventslb"
+              themeActive={activeTheme === 'gloweventslb'}
+              playSignal={playSignal}
+              onToggleTheme={toggleTheme}
+            />
+          )}
+          {route.path === 'iwillhandpan' && (
+            <BrandPage
+              brandId="iwillhandpan"
+              themeActive={activeTheme === 'iwillhandpan'}
+              playSignal={playSignal}
+              onToggleTheme={toggleTheme}
+            />
+          )}
           {route.path === 'wares' && <Wares />}
           {route.path === 'about' && <About />}
           {route.path === 'inquire' && <Inquire />}

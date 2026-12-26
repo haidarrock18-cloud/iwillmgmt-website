@@ -21,7 +21,7 @@ const COLS = [
 
 export default function Footer() {
   return (
-    <footer className="mt-28 border-t hairline">
+    <footer className="relative z-10 mt-28 border-t hairline">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>

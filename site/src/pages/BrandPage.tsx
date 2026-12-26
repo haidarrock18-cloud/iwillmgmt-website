@@ -1,14 +1,40 @@
 import { motion, useReducedMotion } from 'motion/react'
+import { Music2, Paintbrush, Sparkles, type LucideIcon } from 'lucide-react'
 import { BRAND_CONTENT, brandById, type BrandId } from '../lib/brands'
 import { ease } from '../lib/motion'
+import { unlockHandpanAudio } from '../lib/handpan'
 import { BulletList, CtaBand, SectionHead } from '../components/ui'
 import MediaReel from '../components/MediaReel'
 import AutoVideo from '../components/AutoVideo'
+import Handpan from '../components/Handpan'
 
-export default function BrandPage({ brandId }: { brandId: BrandId }) {
+const THEME_META: Record<BrandId, { label: string; activeLabel: string; Icon: LucideIcon }> = {
+  graffitiart: { label: 'Graffiti wall', activeLabel: 'Exit graffiti wall', Icon: Paintbrush },
+  gloweventslb: { label: 'Neon mode', activeLabel: 'Exit neon mode', Icon: Sparkles },
+  iwillhandpan: { label: 'Play handpan', activeLabel: 'Stop handpan', Icon: Music2 },
+}
+
+export default function BrandPage({
+  brandId,
+  themeActive,
+  playSignal,
+  onToggleTheme,
+}: {
+  brandId: BrandId
+  themeActive: boolean
+  playSignal: number
+  onToggleTheme: (id: BrandId) => void
+}) {
   const b = brandById(brandId)
   const c = BRAND_CONTENT[brandId]
   const reduced = useReducedMotion()
+  const meta = THEME_META[brandId]
+  const ThemeIcon = meta.Icon
+
+  const toggleTheme = () => {
+    if (brandId === 'iwillhandpan' && !themeActive) unlockHandpanAudio()
+    onToggleTheme(brandId)
+  }
 
   return (
     <div>
@@ -34,6 +60,21 @@ export default function BrandPage({ brandId }: { brandId: BrandId }) {
         >
           {c.headline}
         </p>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-pressed={themeActive}
+            className={`theme-toggle${themeActive ? ' is-on' : ''}`}
+          >
+            <ThemeIcon size={14} aria-hidden />
+            {themeActive ? meta.activeLabel : meta.label}
+          </button>
+          {brandId === 'iwillhandpan' && themeActive && (
+            <span className="font-meta">Tap a note field</span>
+          )}
+        </div>
+        {brandId === 'iwillhandpan' && themeActive && <Handpan playSignal={playSignal} />}
       </section>
 
       {/* Hero media */}
