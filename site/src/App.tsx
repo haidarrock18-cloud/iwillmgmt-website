@@ -28,7 +28,6 @@ export default function App() {
 
   // Brand theme toggled from the brand page button; tied to the page it was opened on.
   const [theme, setTheme] = useState<{ brand: BrandId; path: string } | null>(null)
-  const [playSignal, setPlaySignal] = useState(0)
   const activeTheme = theme && theme.path === route.path ? theme.brand : null
 
   useEffect(() => {
@@ -69,7 +68,6 @@ export default function App() {
       return
     }
     setTheme({ brand: id, path: route.path })
-    if (id === 'iwillhandpan') setPlaySignal((n) => n + 1)
   }
 
   const pageKey = route.path || 'home'
@@ -94,7 +92,6 @@ export default function App() {
             <BrandPage
               brandId="graffitiart"
               themeActive={activeTheme === 'graffitiart'}
-              playSignal={playSignal}
               onToggleTheme={toggleTheme}
             />
           )}
@@ -102,7 +99,6 @@ export default function App() {
             <BrandPage
               brandId="gloweventslb"
               themeActive={activeTheme === 'gloweventslb'}
-              playSignal={playSignal}
               onToggleTheme={toggleTheme}
             />
           )}
@@ -110,7 +106,6 @@ export default function App() {
             <BrandPage
               brandId="iwillhandpan"
               themeActive={activeTheme === 'iwillhandpan'}
-              playSignal={playSignal}
               onToggleTheme={toggleTheme}
             />
           )}

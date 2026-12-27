@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { brandById, type BrandId } from '../lib/brands'
 import { brandPhysics, ease } from '../lib/motion'
+
+const AUTO_SPEED = 28 // px per second
 
 function ReelItem({
   item,
@@ -72,8 +74,40 @@ export default function MediaReel({
 }) {
   const reduced = useReducedMotion()
   const [hovered, setHovered] = useState<string | null>(null)
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  const pausedRef = useRef(false)
   const b = brandById(brand)
   const p = brandPhysics[brand]
+  const copies = reduced ? 1 : 2
+
+  // Slide the row automatically; the second copy makes the loop seamless.
+  useEffect(() => {
+    if (reduced) return
+    const el = scrollerRef.current
+    if (!el) return
+    el.scrollLeft = 0
+    let raf = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 64)
+      last = now
+      if (!pausedRef.current && !document.hidden) {
+        const half = el.scrollWidth / 2
+        if (half > el.clientWidth + 1) {
+          let next = el.scrollLeft + (AUTO_SPEED * dt) / 1000
+          if (next >= half) next -= half
+          el.scrollLeft = next
+        }
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [reduced, brand])
+
+  const pause = (paused: boolean) => {
+    pausedRef.current = paused
+  }
 
   return (
     <motion.section
@@ -85,24 +119,49 @@ export default function MediaReel({
       <div className="reel-mask overflow-hidden">
         <motion.div
           key={brand}
-          initial={reduced ? false : { opacity: 0, y: reduced ? 0 : 16 }}
+          ref={scrollerRef}
+          initial={reduced ? false : { opacity: 0, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: p.switchDuration / 1000, ease: ease.out }}
-          className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none]"
+          className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none] scrollbar-none"
+          onMouseEnter={() => pause(true)}
+          onMouseLeave={() => {
+            pause(false)
+            setHovered(null)
+          }}
+          onTouchStart={() => pause(true)}
+          onTouchEnd={() => pause(false)}
+          onFocusCapture={() => pause(true)}
+          onBlurCapture={() => pause(false)}
         >
-          {b.reel.map((item, i) => (
-            <motion.div
-              key={item.src}
-              initial={reduced ? false: { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reduced ? 0 : i * p.stagger, duration: 0.5, ease: ease.out }}
+          {Array.from({ length: copies }, (_, copy) => (
+            <div
+              key={copy}
+              className="flex shrink-0 gap-3"
+              aria-hidden={copy === 1 ? true : undefined}
             >
-              <ReelItem
-                item={item}
-                playing={hovered === item.src}
-                onHover={(pl) => setHovered(pl ? item.src : null)}
-              />
-            </motion.div>
+              {b.reel.map((item, i) => {
+                const key = `${copy}-${item.src}`
+                return (
+                  <motion.div
+                    key={key}
+                    initial={reduced ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      delay: reduced ? 0 : (copy * b.reel.length + i) * p.stagger,
+                      duration: 0.5,
+                      ease: ease.out,
+                    }}
+                  >
+                    <ReelItem
+                      item={item}
+                      playing={hovered === key}
+                      onHover={(pl) => setHovered(pl ? key : null)}
+                    />
+                  </motion.div>
+                )
+              })}
+            </div>
           ))}
         </motion.div>
       </div>

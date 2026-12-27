@@ -1,20 +1,37 @@
 import { useEffect, useRef, useState } from 'react'
-import { HANDPAN_NOTES, PHRASE, noteById, playHandpanNote } from '../lib/handpan'
+import { createPortal } from 'react-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { X } from 'lucide-react'
+import { ease } from '../lib/motion'
+import {
+  HANDPAN_NOTES,
+  harmonyNote,
+  noteById,
+  playHandpanNote,
+  randomMelody,
+} from '../lib/handpan'
 
-const STEP_MS = 230
+const STEP_MS = 280
 
-/** Interactive handpan. Pass a new playSignal to play the short phrase again. */
-export default function Handpan({ playSignal }: { playSignal: number }) {
+/** Full-screen handpan view. Plays a random harmonised melody on open. */
+export default function Handpan({
+  open,
+  onClose,
+}: {
+  open: boolean
+  onClose: () => void
+}) {
   const [active, setActive] = useState<string | null>(null)
-  const phraseTimers = useRef<number[]>([])
+  const melodyTimers = useRef<number[]>([])
   const flashTimers = useRef<Record<string, number>>({})
+  const reduced = useReducedMotion()
 
   const flash = (id: string) => {
     setActive(id)
     window.clearTimeout(flashTimers.current[id])
     flashTimers.current[id] = window.setTimeout(() => {
       setActive((cur) => (cur === id ? null : cur))
-    }, 300)
+    }, 320)
   }
 
   const hit = (id: string) => {
@@ -24,19 +41,54 @@ export default function Handpan({ playSignal }: { playSignal: number }) {
     flash(id)
   }
 
-  useEffect(() => {
-    if (!playSignal) return
-    const timers = phraseTimers.current
-    PHRASE.forEach((id, i) => {
-      timers.push(window.setTimeout(() => hit(id), i * STEP_MS))
+  const stopMelody = () => {
+    melodyTimers.current.forEach((t) => window.clearTimeout(t))
+    melodyTimers.current = []
+  }
+
+  const playMelody = () => {
+    stopMelody()
+    randomMelody().forEach((id, i) => {
+      melodyTimers.current.push(
+        window.setTimeout(() => {
+          const note = noteById(id)
+          if (!note) return
+          playHandpanNote(note.freq)
+          flash(id)
+          const companion = harmonyNote(id)
+          if (companion) {
+            melodyTimers.current.push(
+              window.setTimeout(() => playHandpanNote(companion.freq, 0.42), 65)
+            )
+          }
+        }, i * STEP_MS)
+      )
     })
-    return () => {
-      timers.forEach((t) => window.clearTimeout(t))
-      timers.length = 0
-    }
-    // hit() only uses stable refs and state setters.
+  }
+
+  // Play a fresh melody each time the view opens.
+  useEffect(() => {
+    if (!open) return
+    playMelody()
+    return stopMelody
+    // playMelody only uses stable refs and state setters.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playSignal])
+  }, [open])
+
+  // Close on Escape and lock page scroll while open.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open, onClose])
 
   useEffect(() => {
     const flashes = flashTimers.current
@@ -45,43 +97,73 @@ export default function Handpan({ playSignal }: { playSignal: number }) {
     }
   }, [])
 
-  return (
-    <div className="card handpan-panel mt-8 p-5 md:max-w-xl md:p-7">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <p className="font-meta" style={{ color: 'var(--accent)' }}>
-          iwillhandpan · D minor · 9 notes
-        </p>
-        <p className="font-meta">Tap a field to play it</p>
-      </div>
-      <div className="handpan-stage mt-3">
-        <img
-          src="/assets/handpan/handpan.webp"
-          alt=""
-          width={900}
-          height={900}
-          draggable={false}
-          loading="lazy"
-          decoding="async"
-          className="handpan-photo"
-        />
-        {HANDPAN_NOTES.map((note) => (
-          <button
-            key={note.id}
-            type="button"
-            aria-label={`Play ${note.label}`}
-            className={`hp-field${active === note.id ? ' is-active' : ''}`}
-            style={{
-              left: `${note.x}%`,
-              top: `${note.y}%`,
-              width: `${note.r * 2}%`,
-              height: `${note.r * 2}%`,
-            }}
-            onClick={() => hit(note.id)}
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="hp-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Interactive handpan"
+          initial={reduced ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={reduced ? undefined : { opacity: 0 }}
+          transition={{ duration: 0.3, ease: ease.out }}
+        >
+          <motion.div
+            className="hp-overlay-inner"
+            initial={reduced ? false : { opacity: 0, scale: 0.94, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduced ? undefined : { opacity: 0, scale: 0.96, y: 10 }}
+            transition={{ duration: 0.45, ease: ease.out }}
           >
-            <span className="hp-label">{note.label}</span>
-          </button>
-        ))}
-      </div>
-    </div>
+            <div className="flex items-center justify-between gap-4">
+              <p className="font-meta" style={{ color: 'var(--accent)' }}>
+                iwillhandpan · D minor · 9 notes
+              </p>
+              <button type="button" className="hp-close" onClick={onClose} aria-label="Close handpan">
+                <X size={15} aria-hidden /> Close
+              </button>
+            </div>
+
+            <div className="handpan-stage hp-stage">
+              <img
+                src="/assets/handpan/handpan.webp"
+                alt="Handpan"
+                width={900}
+                height={900}
+                draggable={false}
+                className="handpan-photo"
+              />
+              {HANDPAN_NOTES.map((note) => (
+                <button
+                  key={note.id}
+                  type="button"
+                  aria-label={`Play ${note.label}`}
+                  className={`hp-field${active === note.id ? ' is-active' : ''}`}
+                  style={{
+                    left: `${note.x}%`,
+                    top: `${note.y}%`,
+                    width: `${note.r * 2}%`,
+                    height: `${note.r * 2}%`,
+                  }}
+                  onClick={() => hit(note.id)}
+                >
+                  <span className="hp-label">{note.label}</span>
+                </button>
+              ))}
+              <button type="button" className="hp-melody" onClick={playMelody}>
+                Play a random melody
+              </button>
+            </div>
+
+            <p className="font-meta text-center" style={{ color: 'var(--muted)' }}>
+              Or tap a note field to play it
+            </p>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
   )
 }

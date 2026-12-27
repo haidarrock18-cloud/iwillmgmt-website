@@ -32,6 +32,39 @@ export const PHRASE = ['ding', 'a3', 'c4', 'd4', 'f4', 'g4', 'e4', 'd4']
 
 export const noteById = (id: string) => HANDPAN_NOTES.find((n) => n.id === id)
 
+// Consonant companion for each note (fifth, fourth or octave in the D minor scale).
+const HARMONY: Record<string, string> = {
+  ding: 'a3',
+  a3: 'ding',
+  bb3: 'f4',
+  c4: 'g4',
+  d4: 'ding',
+  e4: 'a4',
+  f4: 'c4',
+  g4: 'd4',
+  a4: 'd4',
+}
+
+/** Harmonised companion note for the given note id, if one exists. */
+export const harmonyNote = (id: string) => {
+  const companion = HARMONY[id]
+  return companion ? noteById(companion) : undefined
+}
+
+/** Random 6-note melody: the ding, then a short walk around the ring. */
+export function randomMelody(): string[] {
+  const ring = RING.map((n) => n.id)
+  const melody = ['ding']
+  let i = Math.floor(Math.random() * ring.length)
+  melody.push(ring[i])
+  while (melody.length < 6) {
+    const step = [-2, -1, 1, 2][Math.floor(Math.random() * 4)]
+    i = (i + step + ring.length) % ring.length
+    melody.push(ring[i])
+  }
+  return melody
+}
+
 // [frequency ratio, amplitude, decay seconds] — fundamental, octave, twelfth, shimmer.
 const PARTIALS: [number, number, number][] = [
   [1, 1.0, 2.8],
@@ -64,12 +97,13 @@ export function unlockHandpanAudio() {
   getCtx()
 }
 
-export function playHandpanNote(freq: number) {
+/** Play one note. level (0–1) scales its volume, e.g. for soft harmony notes. */
+export function playHandpanNote(freq: number, level = 1) {
   const ac = getCtx()
   if (!ac || !master) return
   const t = ac.currentTime
   const out = ac.createGain()
-  out.gain.value = 0.5
+  out.gain.value = 0.5 * level
   out.connect(master)
   for (const [ratio, amp, decay] of PARTIALS) {
     const osc = ac.createOscillator()

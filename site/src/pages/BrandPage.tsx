@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Music2, Paintbrush, Sparkles, type LucideIcon } from 'lucide-react'
 import { BRAND_CONTENT, brandById, WARES, type BrandId } from '../lib/brands'
@@ -11,18 +12,16 @@ import Handpan from '../components/Handpan'
 const THEME_META: Record<BrandId, { label: string; activeLabel: string; Icon: LucideIcon }> = {
   graffitiart: { label: 'Graffiti wall', activeLabel: 'Exit graffiti wall', Icon: Paintbrush },
   gloweventslb: { label: 'Neon mode', activeLabel: 'Exit neon mode', Icon: Sparkles },
-  iwillhandpan: { label: 'Play handpan', activeLabel: 'Stop handpan', Icon: Music2 },
+  iwillhandpan: { label: 'Play handpan', activeLabel: 'Close handpan', Icon: Music2 },
 }
 
 export default function BrandPage({
   brandId,
   themeActive,
-  playSignal,
   onToggleTheme,
 }: {
   brandId: BrandId
   themeActive: boolean
-  playSignal: number
   onToggleTheme: (id: BrandId) => void
 }) {
   const b = brandById(brandId)
@@ -30,9 +29,24 @@ export default function BrandPage({
   const reduced = useReducedMotion()
   const meta = THEME_META[brandId]
   const ThemeIcon = meta.Icon
+  const [handpanOpen, setHandpanOpen] = useState(false)
+
+  const closeHandpan = useCallback(() => {
+    setHandpanOpen(false)
+    if (themeActive) onToggleTheme('iwillhandpan')
+  }, [themeActive, onToggleTheme])
 
   const toggleTheme = () => {
-    if (brandId === 'iwillhandpan' && !themeActive) unlockHandpanAudio()
+    if (brandId === 'iwillhandpan') {
+      if (handpanOpen) {
+        closeHandpan()
+        return
+      }
+      unlockHandpanAudio()
+      setHandpanOpen(true)
+      if (!themeActive) onToggleTheme('iwillhandpan')
+      return
+    }
     onToggleTheme(brandId)
   }
 
@@ -70,11 +84,10 @@ export default function BrandPage({
             <ThemeIcon size={14} aria-hidden />
             {themeActive ? meta.activeLabel : meta.label}
           </button>
-          {brandId === 'iwillhandpan' && themeActive && (
-            <span className="font-meta">Tap a note field</span>
-          )}
         </div>
-        {brandId === 'iwillhandpan' && themeActive && <Handpan playSignal={playSignal} />}
+        {brandId === 'iwillhandpan' && (
+          <Handpan open={handpanOpen} onClose={closeHandpan} />
+        )}
       </section>
 
       {/* Hero reel (original 9:16 portrait) + About, revealed on scroll */}
@@ -208,12 +221,12 @@ export default function BrandPage({
       </section>
 
       {/* Reel */}
-      <div className="mt-28">
-        <SectionHead label="Work" title="Selected frames" />
+      <section className="mx-auto mt-28 max-w-6xl px-6">
+        <SectionHead label="Reel" title="Our Work" />
         <div className="mt-10">
           <MediaReel brand={brandId} />
         </div>
-      </div>
+      </section>
 
       <CtaBand
         label={c.cta}

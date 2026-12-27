@@ -14,11 +14,17 @@ const origin = resolve(site, '..', 'raw-assets', 'site-public-originals')
 const out = join(site, 'public', 'assets')
 
 // Hero loops: 12s portrait at the original 9:16 form factor (desktop 1080x1920, mobile 720x1280)
-// + 6s 16:9 preview for the home cards. Offsets are seconds into the 1080x1920 original.
+// + 6s 16:9 preview for the home cards. Offsets are seconds into the source clip.
+// `src` is optional (relative to raw-assets/site-public-originals/heroes); a 720x1280 source is
+// upscaled to 1080x1920 for desktop. iwillhandpan uses the native 720x1280 stage original from
+// raw-assets/IWILLHANDPAN because the old 1080 hero was a soft upscale of a 360p clip.
 const HEROES = {
   graffitiart: { start: 17.5, duration: 12, previewStart: 23.5, previewDuration: 6 },
   gloweventslb: { start: 9.5, duration: 12, previewStart: 13, previewDuration: 6 },
-  iwillhandpan: { start: 10, duration: 12, previewStart: 12.5, previewDuration: 6 },
+  iwillhandpan: {
+    src: '../../../raw-assets/IWILLHANDPAN/snapgram.io_edzn13x9hoz4.mp4',
+    start: 2, duration: 12, previewStart: 6, previewDuration: 6, width: 720, height: 1280,
+  },
 }
 
 // Reel clips: copied from the originals at native resolution (720 wide) with no re-encode,
@@ -35,15 +41,28 @@ const ff = (args) => execFileSync(FF, ['-y', '-hide_banner', '-loglevel', 'error
 
 function encodeHeroes() {
   for (const [id, cfg] of Object.entries(HEROES)) {
-    const src = join(origin, 'heroes', `${id}-hero.mp4`)
+    const src = cfg.src ? resolve(origin, 'heroes', cfg.src) : join(origin, 'heroes', `${id}-hero.mp4`)
     if (!existsSync(src)) throw new Error(`Missing source: ${src}`)
     const dir = join(out, 'heroes')
+    const width = cfg.width ?? 1080
+    const height = cfg.height ?? 1920
+    const native = height >= 1920
 
     // Desktop: stream copy of the original portrait 1080x1920 clip (no crop, no rescale,
-    // no re-encode) trimmed to 12s. Same for both form factor and quality.
-    ff(['-ss', String(cfg.start), '-t', String(cfg.duration), '-i', src,
-      '-map', '0:v:0', '-an', '-c', 'copy', '-movflags', '+faststart',
-      join(dir, `${id}-hero.mp4`)])
+    // no re-encode) trimmed to 12s. Smaller originals are upscaled to 1080x1920 with a
+    // high-quality encode instead.
+    if (native) {
+      ff(['-ss', String(cfg.start), '-t', String(cfg.duration), '-i', src,
+        '-map', '0:v:0', '-an', '-c', 'copy', '-movflags', '+faststart',
+        join(dir, `${id}-hero.mp4`)])
+    } else {
+      ff(['-ss', String(cfg.start), '-t', String(cfg.duration), '-i', src, '-an',
+        '-vf', 'scale=1080:1920:flags=lanczos',
+        '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-profile:v', 'high', '-level', '4.1',
+        '-maxrate', '3200k', '-bufsize', '6400k',
+        '-pix_fmt', 'yuv420p', '-g', '48', '-movflags', '+faststart',
+        join(dir, `${id}-hero.mp4`)])
+    }
 
     // Mobile: 720x1280 portrait (was 480x854 at CRF 31, which looked pixelated on phones).
     ff(['-ss', String(cfg.start), '-t', String(cfg.duration), '-i', src, '-an',
@@ -54,8 +73,10 @@ function encodeHeroes() {
       join(dir, `${id}-hero-mobile.mp4`)])
 
     // Home card preview: 6s 960x540 loop (cards are ~370 CSS px wide, so 2x screens need ~740 px).
+    const cropH = Math.round((width * 9) / 16)
+    const cropY = Math.round((height - cropH) / 2)
     ff(['-ss', String(cfg.previewStart), '-t', String(cfg.previewDuration), '-i', src, '-an',
-      '-vf', 'crop=1080:608,scale=960:540:flags=lanczos',
+      '-vf', `crop=${width}:${cropH}:0:${cropY},scale=960:540:flags=lanczos`,
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-profile:v', 'high', '-level', '4.0',
       '-maxrate', '1400k', '-bufsize', '2800k',
       '-pix_fmt', 'yuv420p', '-g', '48', '-movflags', '+faststart',
@@ -63,6 +84,7 @@ function encodeHeroes() {
 
     // Posters: frame from the start of each loop, at the matching resolution.
     ff(['-ss', String(cfg.start + 0.5), '-i', src, '-frames:v', '1',
+      ...(native ? [] : ['-vf', 'scale=1080:1920:flags=lanczos']),
       '-q:v', '3', join(dir, `${id}-poster.jpg`)])
     ff(['-ss', String(cfg.start + 0.5), '-i', src, '-frames:v', '1',
       '-vf', 'scale=720:1280:flags=lanczos', '-q:v', '4', join(dir, `${id}-poster-mobile.jpg`)])
