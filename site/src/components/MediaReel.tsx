@@ -76,6 +76,10 @@ export default function MediaReel({
   const [hovered, setHovered] = useState<string | null>(null)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const pausedRef = useRef(false)
+  // Touch screens send fake mouse events, so hover-pause would stick there.
+  const canHover = useRef(
+    typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches,
+  )
   const b = brandById(brand)
   const p = brandPhysics[brand]
   const copies = reduced ? 1 : 2
@@ -124,13 +128,16 @@ export default function MediaReel({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: p.switchDuration / 1000, ease: ease.out }}
           className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none] scrollbar-none"
-          onMouseEnter={() => pause(true)}
+          onMouseEnter={() => {
+            if (canHover.current) pause(true)
+          }}
           onMouseLeave={() => {
             pause(false)
             setHovered(null)
           }}
           onTouchStart={() => pause(true)}
           onTouchEnd={() => pause(false)}
+          onTouchCancel={() => pause(false)}
           onFocusCapture={() => pause(true)}
           onBlurCapture={() => pause(false)}
         >

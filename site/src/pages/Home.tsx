@@ -19,7 +19,7 @@ export default function Home() {
         >
           Beirut · Lebanon & Middle East
         </motion.p>
-        <h1 className="font-display mt-6 max-w-[14ch] text-[clamp(3rem,9vw,7.5rem)] leading-[0.92]">
+        <h1 className="font-display mt-6 max-w-[14ch] pr-4 text-[clamp(2rem,10vw,7.5rem)] leading-[0.94] md:pr-0 md:text-[clamp(3rem,9vw,7.5rem)] md:leading-[0.92]">
           I Will Management
         </h1>
         <motion.p
