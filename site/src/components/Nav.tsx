@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { useRoute } from '../lib/router'
 
 const LINKS = [
@@ -25,20 +26,32 @@ export default function Nav() {
           </span>
         </a>
 
-        <nav className="scrollbar-none flex items-center gap-1 overflow-x-auto pb-1 md:pb-0">
+        <motion.nav
+          layoutScroll
+          className="scrollbar-none relative flex items-center gap-1 overflow-x-auto pb-1 md:pb-0"
+        >
           {LINKS.map((l) => {
             const active = route.path === l.path
             return (
               <a
                 key={l.href}
                 href={l.href}
-                className={`relative whitespace-nowrap rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition-all duration-300 ${
+                aria-current={active ? 'page' : undefined}
+                className={`relative whitespace-nowrap rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 ${
                   active
-                    ? 'text-[var(--accent)] border border-[var(--accent)]'
+                    ? 'text-[var(--accent)]'
                     : 'text-[var(--muted)] hover:text-[var(--text)]'
                 }`}
               >
-                {l.label}
+                {active && (
+                  <motion.span
+                    layoutId="nav-glass-pill"
+                    aria-hidden
+                    className="nav-pill pointer-events-none absolute inset-0 rounded-full"
+                    transition={{ type: 'spring', stiffness: 320, damping: 30, mass: 0.7 }}
+                  />
+                )}
+                <span className="relative z-10">{l.label}</span>
               </a>
             )
           })}
@@ -52,7 +65,7 @@ export default function Nav() {
           >
             Inquire
           </a>
-        </nav>
+        </motion.nav>
       </div>
     </header>
   )

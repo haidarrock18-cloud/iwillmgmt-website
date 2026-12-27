@@ -12,10 +12,11 @@ export interface Brand {
 }
 
 // Bump ?v= when a media file under public/assets changes (files are cached for 7 days).
-// Reel clips and their posters were re-encoded at full resolution (v=3); stills stay at v=2.
+// Reel clips and their posters were re-encoded at full resolution (v=3); hero loops are now
+// native portrait 9:16 (v=4); stills stay at v=2.
 const v = (brand: string, n: string) =>
   `/assets/${brand}/${n}?v=${/^clip\d+\.(mp4|jpg)$/.test(n) ? 3 : 2}`
-const ver = (name: string) => `/assets/heroes/${name}?v=3`
+const ver = (name: string) => `/assets/heroes/${name}?v=4`
 
 export const BRANDS: Brand[] = [
   {

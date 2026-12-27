@@ -3,7 +3,7 @@ import { Music2, Paintbrush, Sparkles, type LucideIcon } from 'lucide-react'
 import { BRAND_CONTENT, brandById, WARES, type BrandId } from '../lib/brands'
 import { ease } from '../lib/motion'
 import { unlockHandpanAudio } from '../lib/handpan'
-import { BulletList, CtaBand, PillLink, SectionHead } from '../components/ui'
+import { BulletList, CtaBand, PillLink, Reveal, SectionHead } from '../components/ui'
 import MediaReel from '../components/MediaReel'
 import AutoVideo from '../components/AutoVideo'
 import Handpan from '../components/Handpan'
@@ -77,51 +77,54 @@ export default function BrandPage({
         {brandId === 'iwillhandpan' && themeActive && <Handpan playSignal={playSignal} />}
       </section>
 
-      {/* Hero media */}
-      <section className="mx-auto mt-10 max-w-6xl px-6">
-        <div
-          className="relative overflow-hidden rounded-sm"
-          style={{ border: 'var(--hair) solid var(--line)' }}
-        >
-          <AutoVideo
-            brand={brandId}
-            className="block h-[46vh] w-full object-cover md:h-[60vh]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(to top, rgba(6,6,8,0.7) 0%, transparent 45%)',
-            }}
-          />
-          <a
-            href={`https://instagram.com/${b.id}`}
-            target="_blank"
-            rel="noreferrer"
-            className="font-meta absolute bottom-4 left-4 flex items-center gap-2 transition-colors duration-200 hover:text-[var(--text)] md:bottom-6 md:left-6"
-          >
-            <span aria-hidden style={{ color: 'var(--accent)' }}>◉</span> @{b.domain}
-          </a>
-          <img
-            src={b.logo}
-            alt={b.wordmark}
-            className="absolute right-4 bottom-4 h-14 w-14 rounded-full object-cover md:right-6 md:bottom-6 md:h-20 md:w-20"
-            style={{ border: '1px solid var(--line)' }}
-          />
-        </div>
-      </section>
+      {/* Hero reel (original 9:16 portrait) + About, revealed on scroll */}
+      <section className="mx-auto mt-12 max-w-6xl px-6 md:mt-16">
+        <div className="grid items-center gap-12 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:gap-14 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-20">
+          <Reveal className="mx-auto w-full max-w-[360px] md:max-w-none">
+            <div
+              className="relative overflow-hidden rounded-sm"
+              style={{ border: 'var(--hair) solid var(--line)', aspectRatio: '9 / 16' }}
+            >
+              <AutoVideo
+                brand={brandId}
+                className="block h-full w-full object-cover"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(to top, rgba(6,6,8,0.7) 0%, transparent 45%)',
+                }}
+              />
+              <a
+                href={`https://instagram.com/${b.id}`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-meta absolute bottom-4 left-4 flex items-center gap-2 transition-colors duration-200 hover:text-[var(--text)]"
+              >
+                <span aria-hidden style={{ color: 'var(--accent)' }}>◉</span> @{b.domain}
+              </a>
+              <img
+                src={b.logo}
+                alt={b.wordmark}
+                className="absolute right-4 bottom-4 h-12 w-12 rounded-full object-cover md:h-16 md:w-16"
+                style={{ border: '1px solid var(--line)' }}
+              />
+            </div>
+          </Reveal>
 
-      {/* About */}
-      <section className="mx-auto mt-28 max-w-6xl px-6">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.6fr]">
           <div>
-            <SectionHead label="About" title={c.aboutTitle} />
-          </div>
-          <div className="space-y-5 text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
-            {c.about.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
+            <Reveal>
+              <SectionHead label="About" title={c.aboutTitle} />
+            </Reveal>
+            <div className="mt-7 space-y-5 text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+              {c.about.map((p, i) => (
+                <Reveal key={p.slice(0, 24)} delay={0.08 + i * 0.1}>
+                  <p>{p}</p>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>

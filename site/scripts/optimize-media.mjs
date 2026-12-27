@@ -13,8 +13,8 @@ const site = resolve(here, '..')
 const origin = resolve(site, '..', 'raw-assets', 'site-public-originals')
 const out = join(site, 'public', 'assets')
 
-// Hero loops: 12s landscape (desktop) + 12s portrait (mobile) + 6s preview for the home cards.
-// Offsets are seconds into the 1080x1920 original.
+// Hero loops: 12s portrait at the original 9:16 form factor (desktop 1080x1920, mobile 720x1280)
+// + 6s 16:9 preview for the home cards. Offsets are seconds into the 1080x1920 original.
 const HEROES = {
   graffitiart: { start: 17.5, duration: 12, previewStart: 23.5, previewDuration: 6 },
   gloweventslb: { start: 9.5, duration: 12, previewStart: 13, previewDuration: 6 },
@@ -39,11 +39,10 @@ function encodeHeroes() {
     if (!existsSync(src)) throw new Error(`Missing source: ${src}`)
     const dir = join(out, 'heroes')
 
-    // Desktop: native 1080x608 (16:9) centre crop, high quality (the old CRF 30 was blocky).
-    ff(['-ss', String(cfg.start), '-t', String(cfg.duration), '-i', src, '-an',
-      '-vf', 'crop=1080:608',
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-profile:v', 'high', '-level', '4.0',
-      '-pix_fmt', 'yuv420p', '-g', '48', '-movflags', '+faststart',
+    // Desktop: stream copy of the original portrait 1080x1920 clip (no crop, no rescale,
+    // no re-encode) trimmed to 12s. Same for both form factor and quality.
+    ff(['-ss', String(cfg.start), '-t', String(cfg.duration), '-i', src,
+      '-map', '0:v:0', '-an', '-c', 'copy', '-movflags', '+faststart',
       join(dir, `${id}-hero.mp4`)])
 
     // Mobile: 720x1280 portrait (was 480x854 at CRF 31, which looked pixelated on phones).
@@ -64,7 +63,7 @@ function encodeHeroes() {
 
     // Posters: frame from the start of each loop, at the matching resolution.
     ff(['-ss', String(cfg.start + 0.5), '-i', src, '-frames:v', '1',
-      '-vf', 'crop=1080:608', '-q:v', '3', join(dir, `${id}-poster.jpg`)])
+      '-q:v', '3', join(dir, `${id}-poster.jpg`)])
     ff(['-ss', String(cfg.start + 0.5), '-i', src, '-frames:v', '1',
       '-vf', 'scale=720:1280:flags=lanczos', '-q:v', '4', join(dir, `${id}-poster-mobile.jpg`)])
     console.log(`heroes ${id}: done`)

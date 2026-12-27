@@ -6,7 +6,7 @@ const MOBILE_QUERY = '(max-width: 767px)'
 
 /**
  * Brand video that only loads and plays while it is on screen.
- * - desktop gets the 16:9 encode, mobile gets the 9:16 encode
+ * - hero loops are portrait 9:16 (desktop 1080x1920, mobile 720x1280), preview is 16:9
  * - reduced motion users get the poster image only (no video download)
  */
 export default function AutoVideo({
